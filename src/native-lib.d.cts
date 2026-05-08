@@ -14,6 +14,10 @@ export interface NativeModule {
   getTerminalText(id: number): string
   getTerminalCursor(id: number): string
   isTerminalReady(id: number): boolean
+
+  // Base palette override
+  setBasePaletteEntry(idx: number, r: number, g: number, b: number): void
+  clearBasePalette(): void
 }
 
 export const native: NativeModule | null

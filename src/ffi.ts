@@ -245,6 +245,30 @@ export function hasPersistentTerminalSupport(): boolean {
   return native !== null && typeof native.createTerminal === "function"
 }
 
+/**
+ * Push one entry of the host terminal's user-configured 0-15 ANSI palette
+ * into ghostty-vt. Subsequent terminals (created via PersistentTerminal,
+ * ptyToJson, ptyToText, or ptyToHtml) will resolve palette index `idx` to
+ * the given color instead of ghostty's hardcoded Tomorrow Night default.
+ *
+ * Indices 16-255 follow the standardized xterm-256color formula and need
+ * no override. Idempotent and thread-safe; no-op on platforms without the
+ * native module.
+ */
+export function setBasePaletteEntry(idx: number, r: number, g: number, b: number): void {
+  if (!native) return
+  native.setBasePaletteEntry(idx, r, g, b)
+}
+
+/**
+ * Clear all base palette overrides. Subsequent terminals revert to
+ * ghostty-vt's hardcoded defaults.
+ */
+export function clearBasePalette(): void {
+  if (!native) return
+  native.clearBasePalette()
+}
+
 export interface PersistentTerminalOptions {
   cols?: number
   rows?: number
